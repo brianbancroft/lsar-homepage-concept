@@ -29,8 +29,8 @@ const operationalPaths = [
       "You're in the field. Grid searches, hasty teams, containment lines. This is where most members start and many stay.",
     whatItTakes:
       "GSAR certification (75 hrs). Physical fitness. Willingness to be out in terrible weather at terrible hours.",
-    color: "bg-emerald-50 border-emerald-200/70",
-    iconColor: "bg-emerald-600",
+    color: "bg-primary/10 border-primary/30",
+    iconColor: "bg-primary",
   },
   {
     id: "rope-rescue",
@@ -40,8 +40,8 @@ const operationalPaths = [
       "Technical vertical rescue. You're on the cliff, in the harness, managing the systems.",
     whatItTakes:
       "GSAR + Rope Rescue Tech certification. Comfort with heights. Extra training sessions.",
-    color: "bg-blue-50 border-blue-200/70",
-    iconColor: "bg-blue-600",
+    color: "bg-primary/10 border-primary/30",
+    iconColor: "bg-primary",
   },
   {
     id: "swiftwater",
@@ -50,8 +50,8 @@ const operationalPaths = [
     whatItIs: "River and flood response. Moving water, moving fast.",
     whatItTakes:
       "GSAR + Swiftwater Rescue Tech. Strong swimming. Specialized gear training.",
-    color: "bg-cyan-50 border-cyan-200/70",
-    iconColor: "bg-cyan-600",
+    color: "bg-primary/10 border-primary/30",
+    iconColor: "bg-primary",
   },
   {
     id: "tracking",
@@ -60,8 +60,8 @@ const operationalPaths = [
     whatItIs:
       "Reading sign. Following trails that aren't trails. The quiet, detail-obsessed discipline.",
     whatItTakes: "GSAR + tracking courses. Patience. A good eye.",
-    color: "bg-amber-50 border-amber-200/70",
-    iconColor: "bg-amber-700",
+    color: "bg-warning/20 border-warning/40",
+    iconColor: "bg-warning text-warning-foreground",
   },
 ] as const;
 
@@ -224,7 +224,7 @@ export default function JoinPage() {
                   className="border-zinc-200/70 bg-white/80 transition-transform duration-200 hover:-translate-y-1"
                 >
                   <CardHeader>
-                    <div className="mb-2 inline-flex size-9 items-center justify-center rounded-full bg-zinc-900 text-white">
+                    <div className="mb-2 inline-flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
                       <Icon className="size-4" aria-hidden />
                     </div>
                     <CardTitle className="text-lg">{path.name}</CardTitle>
@@ -251,7 +251,7 @@ export default function JoinPage() {
               <ol className="space-y-5">
                 {timeline.map((item) => (
                   <li key={item.step} className="flex gap-4">
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-sm font-bold text-white">
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-bold">
                       {item.step}
                     </div>
                     <div className="flex-1">
@@ -271,14 +271,14 @@ export default function JoinPage() {
 
         {/* The Ask */}
         <section className="mt-8">
-          <Card className="border-zinc-200/70 bg-zinc-900 text-zinc-100">
+          <Card className="border-primary/30 bg-primary text-primary-foreground">
             <CardHeader>
-              <CardTitle className="text-2xl text-white">The ask</CardTitle>
-              <CardDescription className="text-zinc-300">
+              <CardTitle className="text-2xl">The ask</CardTitle>
+              <CardDescription className="text-primary-foreground/80">
                 This is what you're signing up for. Be honest with yourself.
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3 text-sm leading-relaxed text-zinc-200">
+            <CardContent className="space-y-3 text-sm leading-relaxed">
               <p>
                 We average 20-25 tasks per year. Often nights. Often weekends.
               </p>
@@ -293,7 +293,8 @@ export default function JoinPage() {
                 <a
                   href="mailto:lsar@ladysmithsearchandrescue.com"
                   className={cn(
-                    buttonVariants({ variant: "secondary", size: "lg" })
+                    buttonVariants({ variant: "secondary", size: "lg" }),
+                    "bg-white text-primary hover:bg-white/90"
                   )}
                 >
                   Interested? Email us

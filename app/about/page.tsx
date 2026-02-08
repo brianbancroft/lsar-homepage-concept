@@ -110,7 +110,7 @@ export default function AboutPage() {
             About LSAR
           </p>
           <h1 className="mt-3 max-w-3xl text-4xl font-black tracking-tight text-zinc-900 sm:text-6xl">
-            35 volunteers. One job.
+            Boots on the ground
           </h1>
           <div className="mt-5 max-w-3xl space-y-4 text-lg leading-relaxed text-zinc-700">
             <p>
@@ -230,19 +230,6 @@ export default function AboutPage() {
                         className="text-sm text-zinc-700 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-500"
                       >
                         lsar@ladysmithsearchandrescue.com
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-3">
-                    <Phone className="size-5 shrink-0 text-zinc-500" aria-hidden />
-                    <div>
-                      <p className="font-semibold text-zinc-900">Phone (non-emergency)</p>
-                      <a
-                        href="tel:+12507341897"
-                        className="text-sm text-zinc-700 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-500"
-                      >
-                        (250) 734-1897
                       </a>
                     </div>
                   </div>

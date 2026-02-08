@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
-import { EmergencyFab } from "@/components/emergency-fab";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -60,7 +59,6 @@ export default function RootLayout({
         <Nav />
         {children}
         <Footer />
-        <EmergencyFab />
       </body>
     </html>
   );

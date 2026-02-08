@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, Binoculars, ChevronDown, Heart, Phone, ShieldCheck, Users } from "lucide-react";
 
@@ -18,7 +20,7 @@ const pathways = [
     icon: Binoculars,
     title: "What do we actually do?",
     description:
-      "Ground search, rope rescue, swiftwater ops, and why your neighbour volunteers weekends for it.",
+      "Ground search, rope rescue, swiftwater, and why your neighbours volunteer their weekends for it.",
     action: "Find out",
     href: "/about",
     isEmergency: false,
@@ -28,7 +30,7 @@ const pathways = [
     icon: Users,
     title: "Join the team",
     description:
-      "Pick your path — field ops, rope work, logistics, or behind-the-scenes. We'll tell you what it actually takes.",
+      "Pick your path — gsar, ropes, swiftwater, and much more. We'll tell you what it takes.",
     action: "See the paths",
     href: "/join",
     isEmergency: false,
@@ -36,7 +38,7 @@ const pathways = [
   {
     id: "emergency",
     icon: Phone,
-    title: "Someone is lost or hurt",
+    title: "Someone is lost or hurt?",
     description:
       "Call 911. That's it. Don't wait. Don't search alone. Don't feel bad about calling.",
     action: "Call 911",
@@ -59,7 +61,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#1a3a2e] via-[#0f1f19] to-black px-4 text-white">
+      <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#0f4c9c] via-[#0c2a6b] to-black px-4 text-white">
         {/* Topographic texture overlay */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.15]"
@@ -85,15 +87,6 @@ export default function Home() {
 
           {/* CTA Buttons */}
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
-            <a
-              href="tel:911"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "bg-red-600 text-white hover:bg-red-700 font-bold text-base px-8 py-6"
-              )}
-            >
-              I need help — Call 911
-            </a>
             <button
               onClick={() => {
                 document.getElementById('pathways')?.scrollIntoView({ behavior: 'smooth' });
@@ -168,15 +161,9 @@ export default function Home() {
                   </CardHeader>
                   <CardFooter>
                     {pathway.isEmergency ? (
-                      <a
-                        href={pathway.href}
-                        className={cn(
-                          buttonVariants({ variant: "destructive" }),
-                          "w-full bg-red-600 text-white hover:bg-red-700"
-                        )}
-                      >
+                      <div className="w-full text-center text-sm font-semibold text-red-100">
                         {pathway.action}
-                      </a>
+                      </div>
                     ) : (
                       <Link
                         href={pathway.href}

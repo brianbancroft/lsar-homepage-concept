@@ -69,23 +69,11 @@ export function Nav() {
                 Donate
               </Link>
               <ThemeToggle />
-              <a
-                href="tel:911"
-                className="px-4 py-2 bg-red-600 text-white rounded-md text-sm font-medium hover:bg-red-700 transition-colors"
-              >
-                Emergency: 911
-              </a>
             </div>
 
-            {/* Mobile: Theme toggle + 911 button + Hamburger */}
+            {/* Mobile: Theme toggle + Hamburger */}
             <div className="md:hidden flex items-center gap-2">
               <ThemeToggle />
-              <a
-                href="tel:911"
-                className="px-3 py-1.5 bg-red-600 text-white rounded text-xs font-medium hover:bg-red-700 transition-colors"
-              >
-                911
-              </a>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100 transition-colors"
@@ -127,12 +115,6 @@ export function Nav() {
             >
               Donate
             </Link>
-            <a
-              href="tel:911"
-              className="px-6 py-3 bg-red-600 text-white rounded-md text-lg font-medium hover:bg-red-700 transition-colors"
-            >
-              Emergency: 911
-            </a>
           </div>
         </div>
       )}
