@@ -71,7 +71,7 @@ export default function DonatePage() {
     <div className="min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(247,209,164,0.42),transparent_45%),linear-gradient(180deg,#fbf8f2_0%,#f2ede2_100%)] text-zinc-900">
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         {/* Hero Section */}
-        <section className="rounded-3xl border border-zinc-200/80 bg-white/85 p-7 shadow-xl shadow-amber-200/30 sm:p-10">
+        <section className="rounded-3xl border border-zinc-200/80 bg-white/85 p-7 sm:p-10">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
             Donate to LSAR
           </p>
@@ -147,7 +147,7 @@ export default function DonatePage() {
 
         {/* Fraud Warning - Prominent Alert Style */}
         <section className="mt-8">
-          <div className="rounded-xl border-2 border-amber-600/40 bg-amber-50/80 p-6 shadow-md">
+          <div className="rounded-xl border-2 border-amber-600/40 bg-amber-50/80 p-6">
             <div className="flex items-start gap-4">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-600 text-white">
                 <AlertTriangle className="size-5" aria-hidden />

@@ -105,7 +105,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(196,221,234,0.45),transparent_45%),linear-gradient(180deg,#f8fafc_0%,#eef3f7_100%)] text-zinc-900">
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         {/* Hero Section */}
-        <section className="overflow-hidden rounded-3xl border border-zinc-200/70 bg-white/85 p-7 shadow-xl shadow-zinc-300/25 backdrop-blur-sm sm:p-10">
+        <section className="overflow-hidden rounded-3xl border border-zinc-200/70 bg-white/85 p-7 backdrop-blur-sm sm:p-10">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
             About LSAR
           </p>
@@ -147,7 +147,7 @@ export default function AboutPage() {
               return (
                 <Card
                   key={discipline.title}
-                  className="border-zinc-200/70 bg-white/80 transition-transform duration-200 hover:-translate-y-1"
+                  className="border-zinc-200/70 bg-white/80"
                 >
                   <CardHeader>
                     <div className="mb-2 inline-flex size-10 items-center justify-center rounded-full bg-zinc-900 text-white">

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Binoculars, ChevronDown, Heart, Phone, ShieldCheck, Users } from "lucide-react";
+import { useEffect, useEffectEvent, useState } from "react";
+import { ArrowRight, Binoculars, ChevronDown, Heart, Plus, ShieldCheck, Users } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -37,7 +38,7 @@ const pathways = [
   },
   {
     id: "emergency",
-    icon: Phone,
+    icon: Plus,
     title: "Someone is lost or hurt?",
     description:
       "Call 911. That's it. Don't wait. Don't search alone. Don't feel bad about calling.",
@@ -58,54 +59,92 @@ const pathways = [
 ] as const;
 
 export default function Home() {
+  const [heroGridOffset, setHeroGridOffset] = useState(0);
+
+  const syncHeroParallax = useEffectEvent(() => {
+    setHeroGridOffset(Math.min(window.scrollY * 0.22, 140));
+  });
+
+  useEffect(() => {
+    let frame = 0;
+
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        syncHeroParallax();
+      });
+    };
+
+    syncHeroParallax();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#0f4c9c] via-[#0c2a6b] to-black px-4 text-white">
         {/* Topographic texture overlay */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.15]"
+          className="pointer-events-none absolute -inset-x-6 -inset-y-10 opacity-[0.18] will-change-transform"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+            transform: `translate3d(0, ${heroGridOffset}px, 0) scale(1.08)`,
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 35%, rgba(255,255,255,0.14), transparent 34%), linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.18))",
+            transform: `translate3d(0, ${heroGridOffset * -0.14}px, 0) scale(1.04)`,
           }}
         />
 
         {/* Content */}
         <div className="relative z-10 mx-auto max-w-4xl text-center lg:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200/70">
-            Ladysmith Search & Rescue
-          </p>
+          <div className="rounded-[2rem] border border-white/35 bg-white/12 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_24px_80px_rgba(1,10,34,0.32)] backdrop-blur-xl backdrop-saturate-150 sm:p-8 lg:p-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200/80">
+              Ladysmith Search & Rescue
+            </p>
 
-          <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl lg:text-7xl">
-            When someone is missing, we move.
-          </h1>
+            <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl lg:text-7xl">
+              When someone is missing, we move.
+            </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-zinc-300 lg:mx-0 lg:text-xl">
-            Volunteer ground search and rescue serving Ladysmith and area.
-            We train year-round. We respond 24/7. Rescue is always free.
-          </p>
+            <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-zinc-100/90 lg:mx-0 lg:text-xl">
+              Volunteer ground search and rescue serving Ladysmith and area.
+              We train year-round. We respond 24/7. Rescue is always free.
+            </p>
 
           {/* CTA Buttons */}
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
-            <button
-              onClick={() => {
-                document.getElementById('pathways')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white text-base px-8 py-6"
-              )}
-            >
-              Learn what we do
-            </button>
+            <div className="press-button-shell">
+              <button
+                onClick={() => {
+                  document.getElementById('pathways')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "press-button rounded-[1.15rem] px-8 py-6 text-base !bg-white !text-zinc-900 hover:!bg-white hover:!text-zinc-900"
+                )}
+              >
+                Learn what we do
+              </button>
+            </div>
           </div>
 
-          {/* Trust line */}
-          <div className="mt-6 flex items-center justify-center gap-2 text-sm text-emerald-100/80 lg:justify-start">
-            <ShieldCheck className="size-5" aria-hidden />
-            <span>
-              Rescue is free in British Columbia. Calling early helps us find you faster.
-            </span>
+            {/* Trust line */}
+            <div className="mt-6 flex items-center justify-center gap-2 text-sm text-emerald-100/85 lg:justify-start">
+              <ShieldCheck className="size-5" aria-hidden />
+              <span>
+                Rescue is free in British Columbia. Calling early helps us find you faster.
+              </span>
+            </div>
           </div>
         </div>
 
@@ -123,61 +162,68 @@ export default function Home() {
               const Icon = pathway.icon;
 
               return (
-                <Card
+                <div
                   key={pathway.id}
                   className={cn(
-                    "h-full transition-transform duration-200 hover:-translate-y-1",
-                    pathway.isEmergency
-                      ? "border-red-700/30 bg-red-950/95 text-white sm:col-span-2 md:col-span-1"
-                      : "border-zinc-200/70 dark:border-zinc-700/50 bg-white/80 dark:bg-zinc-800/80"
+                    "press-card-shell",
+                    pathway.isEmergency && "sm:col-span-2 md:col-span-1"
                   )}
                 >
-                  <CardHeader>
-                    <div
-                      className={cn(
-                        "mb-2 inline-flex size-9 items-center justify-center rounded-full",
-                        pathway.isEmergency
-                          ? "bg-red-600 text-white"
-                          : "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900"
-                      )}
-                    >
-                      <Icon className="size-4" aria-hidden />
-                    </div>
-                    <CardTitle
-                      className={cn(
-                        "text-xl",
-                        pathway.isEmergency && "text-white"
-                      )}
-                    >
-                      {pathway.title}
-                    </CardTitle>
-                    <CardDescription
-                      className={cn(
-                        pathway.isEmergency && "text-red-100"
-                      )}
-                    >
-                      {pathway.description}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardFooter>
-                    {pathway.isEmergency ? (
-                      <div className="w-full text-center text-sm font-semibold text-red-100">
-                        {pathway.action}
-                      </div>
-                    ) : (
-                      <Link
-                        href={pathway.href}
+                  <Card
+                    className={cn(
+                      "press-card-face h-full rounded-[1.75rem] py-6 text-zinc-900",
+                      pathway.isEmergency
+                        ? "!bg-[#fff2e8] border-red-300/80"
+                        : "!bg-white"
+                    )}
+                  >
+                    <CardHeader className="gap-4">
+                      <div
                         className={cn(
-                          buttonVariants({ variant: "ghost" }),
-                          "px-0 text-sm"
+                          "inline-flex size-11 items-center justify-center rounded-full border",
+                          pathway.isEmergency
+                            ? "border-white/30 bg-red-600 text-white"
+                            : "border-zinc-900/15 bg-zinc-900 text-white"
                         )}
                       >
-                        {pathway.action}
-                        <ArrowRight className="size-4" aria-hidden />
-                      </Link>
-                    )}
-                  </CardFooter>
-                </Card>
+                        <Icon className="size-4" aria-hidden />
+                      </div>
+                      <CardTitle
+                      className={cn(
+                          "text-[2rem] leading-[1.05] tracking-tight text-zinc-900"
+                        )}
+                      >
+                        {pathway.title}
+                      </CardTitle>
+                      <CardDescription
+                        className={cn(
+                          "text-base leading-relaxed text-zinc-600",
+                          pathway.isEmergency && "text-red-900/70"
+                        )}
+                      >
+                        {pathway.description}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardFooter className="mt-auto pt-2">
+                      {pathway.isEmergency ? (
+                        <div className="w-full text-center text-base font-semibold text-red-700">
+                          {pathway.action}
+                        </div>
+                      ) : (
+                        <Link
+                          href={pathway.href}
+                          className={cn(
+                            buttonVariants({ variant: "ghost" }),
+                            "px-0 text-base text-zinc-900 hover:bg-transparent hover:text-zinc-900"
+                          )}
+                        >
+                          {pathway.action}
+                          <ArrowRight className="size-4" aria-hidden />
+                        </Link>
+                      )}
+                    </CardFooter>
+                  </Card>
+                </div>
               );
             })}
           </section>
