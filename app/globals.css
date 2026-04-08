@@ -2,8 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -55,6 +53,8 @@
   --font-geist-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   --radius: 0.625rem;
+  --radius-surface: 0.875rem;
+  --radius-button: 0.875rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -90,43 +90,11 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.62 0.18 250);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.62 0.18 250);
-  --accent-foreground: oklch(0.985 0 0);
-  --warning: oklch(0.82 0.15 85);
-  --warning-foreground: oklch(0.145 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.62 0.18 250);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.62 0.18 250);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
@@ -136,21 +104,64 @@
 }
 
 @layer components {
+  .bevel-button {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border: 1.5px solid rgba(24, 24, 27, 0.92);
+    box-shadow: none;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 38%),
+      linear-gradient(180deg, var(--bevel-start), var(--bevel-end));
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 180ms ease,
+      background-image 180ms ease;
+  }
+
+  .bevel-button::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: calc(var(--radius-button) - 3px);
+    border-top: 1px solid var(--bevel-highlight);
+    border-right: 1px solid var(--bevel-shadow);
+    border-bottom: 1px solid var(--bevel-shadow);
+    border-left: 1px solid var(--bevel-highlight);
+    pointer-events: none;
+  }
+
+  .bevel-button[data-bevel="primary"] {
+    --bevel-start: rgb(26, 117, 211);
+    --bevel-end: rgb(13, 93, 177);
+    --bevel-highlight: rgba(255, 255, 255, 0.42);
+    --bevel-shadow: rgba(6, 47, 95, 0.28);
+  }
+
+  .bevel-button[data-bevel="neutral"] {
+    --bevel-start: rgb(255, 255, 255);
+    --bevel-end: rgb(240, 244, 248);
+    --bevel-highlight: rgba(255, 255, 255, 0.9);
+    --bevel-shadow: rgba(24, 24, 27, 0.14);
+  }
+
   .press-button-shell {
     position: relative;
     display: inline-block;
+    padding: 0 4px 4px 0;
+    isolation: isolate;
   }
 
   .press-button-shell::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 4px 0 0 4px;
     z-index: 0;
-    border-radius: 1.15rem;
+    border-radius: var(--radius-button);
     background-color: rgb(24, 24, 27);
     opacity: 0;
     transition:
-      opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms ease,
       transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -170,7 +181,6 @@
   @media (hover: hover) {
     .press-button-shell:hover::after {
       opacity: 1;
-      transform: translate(4px, 4px);
     }
 
     .press-button-shell:hover .press-button {
@@ -178,23 +188,74 @@
       background-color: rgb(255, 255, 255);
       color: rgb(24, 24, 27);
     }
+
+    .press-button-shell:hover .bevel-button {
+      transform: translate(-4px, -4px);
+      filter: brightness(1.02);
+    }
+  }
+
+  .press-button-shell:focus-within::after {
+    opacity: 1;
+  }
+
+  .press-button-shell:focus-within .bevel-button {
+    transform: translate(-4px, -4px);
+    filter: brightness(1.02);
+  }
+
+  .press-button-shell:active .bevel-button {
+    transform: translate(-2px, -2px);
   }
 
   .press-card-shell {
+    position: relative;
+    display: block;
     height: 100%;
+    padding: 0 6px 6px 0;
+    isolation: isolate;
+  }
+
+  .press-card-shell::after {
+    content: "";
+    position: absolute;
+    inset: 6px 0 0 6px;
+    z-index: 0;
+    border-radius: var(--radius-surface);
+    background-color: rgb(24, 24, 27);
+    opacity: 0;
+    transition:
+      opacity 180ms ease,
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .press-card-face {
+    position: relative;
+    z-index: 1;
     height: 100%;
     border: 1.5px solid rgba(24, 24, 27, 0.92);
     background-color: rgb(255, 255, 255);
     box-shadow: none;
-    transition: border-color 180ms ease;
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms ease;
   }
 
-  .dark .press-card-face {
-    border-color: rgba(244, 244, 245, 0.9);
-    background-color: rgb(255, 255, 255);
-    color: rgb(24, 24, 27);
+  @media (hover: hover) {
+    .press-card-shell:hover::after {
+      opacity: 1;
+    }
+
+    .press-card-shell:hover .press-card-face {
+      transform: translate(-6px, -6px);
+    }
+  }
+
+  .press-card-shell:focus-within::after {
+    opacity: 1;
+  }
+
+  .press-card-shell:focus-within .press-card-face {
+    transform: translate(-6px, -6px);
   }
 }

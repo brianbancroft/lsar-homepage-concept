@@ -12,6 +12,9 @@ import {
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
+const flatPanelClass =
+  "rounded-[var(--radius-surface)] border-[1.5px] border-zinc-900/92 bg-white shadow-none";
+
 const supporters = [
   {
     name: "Province of British Columbia",
@@ -71,7 +74,7 @@ export default function DonatePage() {
     <div className="min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(247,209,164,0.42),transparent_45%),linear-gradient(180deg,#fbf8f2_0%,#f2ede2_100%)] text-zinc-900">
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         {/* Hero Section */}
-        <section className="rounded-3xl border border-zinc-200/80 bg-white/85 p-7 sm:p-10">
+        <section className={cn(flatPanelClass, "p-7 sm:p-10")}>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
             Donate to LSAR
           </p>
@@ -84,21 +87,36 @@ export default function DonatePage() {
             respond at 2 AM on a Tuesday.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="tel:2507341897" className={cn(buttonVariants({ size: "lg" }))}>
-              Call to donate: (250) 734-1897
-            </a>
-            <Link
-              href="/"
-              className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
-            >
-              Back to Home
-            </Link>
+            <div className="press-button-shell">
+              <a
+                href="tel:2507341897"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                "bevel-button rounded-[var(--radius-button)] px-7 py-6 text-base font-semibold !text-white hover:!text-white"
+                )}
+                data-bevel="primary"
+              >
+                Call to donate: (250) 734-1897
+              </a>
+            </div>
+            <div className="press-button-shell">
+              <Link
+                href="/"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                "bevel-button rounded-[var(--radius-button)] border-zinc-900/92 px-7 py-6 text-base font-semibold text-zinc-900 hover:text-zinc-900"
+                )}
+                data-bevel="neutral"
+              >
+                Back to Home
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* How to Donate */}
         <section className="mt-8">
-          <Card className="border-zinc-200/80 bg-white/80">
+          <Card className={flatPanelClass}>
             <CardHeader>
               <CardTitle>How to donate</CardTitle>
               <CardDescription>
@@ -147,7 +165,7 @@ export default function DonatePage() {
 
         {/* Fraud Warning - Prominent Alert Style */}
         <section className="mt-8">
-          <div className="rounded-xl border-2 border-amber-600/40 bg-amber-50/80 p-6">
+          <div className="rounded-[var(--radius-surface)] border-2 border-amber-600/40 bg-amber-50/80 p-6">
             <div className="flex items-start gap-4">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-600 text-white">
                 <AlertTriangle className="size-5" aria-hidden />
@@ -167,7 +185,7 @@ export default function DonatePage() {
 
         {/* Supporters Section - Grouped by Category */}
         <section className="mt-10">
-          <Card className="border-zinc-200/80 bg-white/85">
+          <Card className={flatPanelClass}>
             <CardHeader>
               <CardTitle>Our Supporters</CardTitle>
               <CardDescription>
@@ -185,9 +203,9 @@ export default function DonatePage() {
                       {supportersByCategory[category].map((supporter) => (
                         <article
                           key={supporter.name}
-                          className="rounded-xl border border-zinc-200 bg-white p-4"
+                          className="rounded-[var(--radius-surface)] border border-zinc-200 bg-white p-4"
                         >
-                          <div className="relative h-28 w-full overflow-hidden rounded-md bg-zinc-50">
+                          <div className="relative h-28 w-full overflow-hidden rounded-[calc(var(--radius-surface)-4px)] bg-zinc-50">
                             <Image
                               src={supporter.file}
                               alt={supporter.name}
@@ -214,7 +232,7 @@ export default function DonatePage() {
 
         {/* Funding Context */}
         <section className="mt-8">
-          <Card className="border-zinc-200/80 bg-white/80">
+          <Card className={flatPanelClass}>
             <CardContent className="pt-6">
               <p className="text-sm leading-relaxed text-zinc-700">
                 As a not-for-profit society, LSAR funds operations through

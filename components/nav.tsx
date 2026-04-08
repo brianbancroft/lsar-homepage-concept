@@ -3,7 +3,13 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { ThemeToggle } from "./theme-toggle";
+import { cn } from "@/lib/utils";
+
+const navItems = [
+  { href: "/about", label: "About" },
+  { href: "/join", label: "Join" },
+  { href: "/donate", label: "Donate" },
+] as const;
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -14,7 +20,8 @@ export function Nav() {
       setScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -29,89 +36,98 @@ export function Nav() {
     };
   }, [mobileMenuOpen]);
 
+  const renderNavInner = (tabIndex: number) => (
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="flex h-16 items-center justify-between">
+        <Link
+          href="/"
+          tabIndex={tabIndex}
+          className="text-xl font-bold text-zinc-900 transition-colors hover:text-zinc-700"
+        >
+          LSAR
+        </Link>
+
+        <div className="hidden items-center gap-6 md:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              tabIndex={tabIndex}
+              className="text-zinc-700 transition-colors hover:text-zinc-900"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="flex items-center md:hidden">
+          <button
+            type="button"
+            tabIndex={tabIndex}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 text-zinc-700 transition-colors hover:text-zinc-900"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 shadow-sm"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo/Wordmark */}
-            <Link
-              href="/"
-              className="text-xl font-bold text-zinc-900 hover:text-zinc-700 dark:text-zinc-100 dark:hover:text-zinc-300 transition-colors"
-            >
-              LSAR
-            </Link>
+      <nav className="fixed left-0 right-0 top-0 z-50">
+        <div
+          aria-hidden={scrolled}
+          className={cn(
+            "transition-opacity duration-200",
+            scrolled ? "pointer-events-none opacity-0" : "opacity-100",
+          )}
+        >
+          {renderNavInner(scrolled ? -1 : 0)}
+        </div>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-6">
-              <Link
-                href="/about"
-                className="text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100 transition-colors"
-              >
-                About
-              </Link>
-              <Link
-                href="/join"
-                className="text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100 transition-colors"
-              >
-                Join
-              </Link>
-              <Link
-                href="/donate"
-                className="text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100 transition-colors"
-              >
-                Donate
-              </Link>
-              <ThemeToggle />
-            </div>
-
-            {/* Mobile: Theme toggle + Hamburger */}
-            <div className="md:hidden flex items-center gap-2">
-              <ThemeToggle />
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100 transition-colors"
-                aria-label="Toggle menu"
-              >
-                {mobileMenuOpen ? (
-                  <X className="h-6 w-6" />
-                ) : (
-                  <Menu className="h-6 w-6" />
-                )}
-              </button>
-            </div>
-          </div>
+        <div
+          aria-hidden={!scrolled}
+          className={cn(
+            "absolute inset-0 overflow-hidden transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+            scrolled
+              ? "translate-y-0 opacity-100"
+              : "pointer-events-none -translate-y-full opacity-0",
+          )}
+        >
+          <div className="absolute inset-0 border-b border-zinc-200 bg-white/92 shadow-sm backdrop-blur-md" />
+          <div className="relative">{renderNavInner(scrolled ? 0 : -1)}</div>
         </div>
       </nav>
 
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-white dark:bg-zinc-900 md:hidden">
+        <div className="fixed inset-0 z-40 bg-white md:hidden">
           <div className="flex flex-col items-center justify-center h-full gap-8 text-center">
             <Link
               href="/about"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100 transition-colors"
+              className="text-2xl text-zinc-700 transition-colors hover:text-zinc-900"
             >
               About
             </Link>
             <Link
               href="/join"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100 transition-colors"
+              className="text-2xl text-zinc-700 transition-colors hover:text-zinc-900"
             >
               Join
             </Link>
             <Link
               href="/donate"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100 transition-colors"
+              className="text-2xl text-zinc-700 transition-colors hover:text-zinc-900"
             >
               Donate
             </Link>
