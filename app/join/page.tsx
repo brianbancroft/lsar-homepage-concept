@@ -3,13 +3,13 @@ import {
 	Anchor,
 	ArrowRight,
 	ClipboardList,
-	Footprints,
 	Heart,
 	PackageOpen,
 	Search,
 	Waves,
 } from "lucide-react";
 
+import { ContactFormSection } from "@/components/contact-form-section";
 import { buttonVariants } from "@/components/ui/button";
 import {
 	Card,
@@ -55,16 +55,6 @@ const operationalPaths = [
 			"GSAR + Swiftwater Rescue Tech. Strong swimming. Specialized gear training.",
 		color: "bg-primary/10 border-primary/30",
 		iconColor: "bg-primary",
-	},
-	{
-		id: "tracking",
-		icon: Footprints,
-		name: "Tracking",
-		whatItIs:
-			"Reading sign. Following trails that aren't trails. The quiet, detail-obsessed discipline.",
-		whatItTakes: "GSAR + tracking courses. Patience. A good eye.",
-		color: "bg-warning/20 border-warning/40",
-		iconColor: "bg-warning text-warning-foreground",
 	},
 ] as const;
 
@@ -312,6 +302,10 @@ export default function JoinPage() {
 							</div>
 						</CardContent>
 					</Card>
+				</section>
+
+				<section className="mt-6">
+					<ContactFormSection />
 				</section>
 			</main>
 		</div>

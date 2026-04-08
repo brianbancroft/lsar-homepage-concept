@@ -98,7 +98,7 @@ export default function AboutPage() {
 		<div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(196,221,234,0.45),transparent_45%),linear-gradient(180deg,#f8fafc_0%,#eef3f7_100%)] text-zinc-900">
 			<main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
 				{/* Hero Section */}
-				<section className="overflow-hidden rounded-[var(--radius-surface)] border border-zinc-200/70 bg-white/85 p-7 backdrop-blur-sm sm:p-10">
+				<section className="overflow-hidden rounded-[var(--radius-surface)] border-[1.5px] border-zinc-900/92 bg-white/85 p-7 shadow-none backdrop-blur-sm sm:p-10">
 					<p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
 						About LSAR
 					</p>
@@ -138,24 +138,23 @@ export default function AboutPage() {
 							const Icon = discipline.icon;
 
 							return (
-								<Card
-									key={discipline.title}
-									className="border-zinc-200/70 bg-white/80"
-								>
-									<CardHeader>
-										<div className="mb-2 inline-flex size-10 items-center justify-center rounded-full bg-zinc-900 text-white">
-											<Icon className="size-5" aria-hidden />
-										</div>
-										<CardTitle className="text-xl">
-											{discipline.title}
-										</CardTitle>
-									</CardHeader>
-									<CardContent>
-										<p className="text-sm leading-relaxed text-zinc-700">
-											{discipline.description}
-										</p>
-									</CardContent>
-								</Card>
+								<div key={discipline.title} className="press-card-shell">
+									<Card className="press-card-face rounded-[var(--radius-surface)] bg-white py-6 text-zinc-900">
+										<CardHeader>
+											<div className="mb-2 inline-flex size-10 items-center justify-center rounded-full border border-zinc-900/15 bg-zinc-900 text-white">
+												<Icon className="size-5" aria-hidden />
+											</div>
+											<CardTitle className="text-xl">
+												{discipline.title}
+											</CardTitle>
+										</CardHeader>
+										<CardContent>
+											<p className="text-sm leading-relaxed text-zinc-700">
+												{discipline.description}
+											</p>
+										</CardContent>
+									</Card>
+								</div>
 							);
 						})}
 					</div>
@@ -172,7 +171,7 @@ export default function AboutPage() {
 						</p>
 					</div>
 
-					<Card className="border-zinc-200/70 bg-white/80">
+					<Card className="border-[1.5px] border-zinc-900/92 bg-white shadow-none">
 						<CardContent className="pt-6">
 							<Accordion type="single" collapsible className="w-full">
 								{myths.map((myth, index) => (
@@ -201,7 +200,7 @@ export default function AboutPage() {
 						</p>
 					</div>
 
-					<Card className="border-zinc-200/70 bg-white/80">
+					<Card className="border-[1.5px] border-zinc-900/92 bg-white shadow-none">
 						<CardContent className="pt-6">
 							<div className="space-y-6">
 								<div className="rounded-[var(--radius-surface)] border-2 border-red-200 bg-red-50 p-4">

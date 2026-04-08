@@ -12,6 +12,7 @@ import {
 	Users,
 } from "lucide-react";
 
+import { ContactFormSection } from "@/components/contact-form-section";
 import { buttonVariants } from "@/components/ui/button";
 import {
 	Card,
@@ -248,9 +249,6 @@ export default function Home() {
 								<CardTitle className="text-2xl">
 									Curious or need non-emergency help?
 								</CardTitle>
-								{/* <CardDescription>
-									Fast facts first. Details second.
-								</CardDescription> */}
 							</CardHeader>
 							<CardContent className="space-y-4 text-zinc-700">
 								<p>
@@ -261,12 +259,12 @@ export default function Home() {
 									We also offer the AdventureSmart program to help people make
 									safer choices before heading outdoors.
 								</p>
-								<p>
-									Non-emergency requests and public education inquiries can be
-									sent to lsar@ladysmithsearchandrescue.com.
-								</p>
 							</CardContent>
 						</Card>
+					</section>
+
+					<section className="mt-6">
+						<ContactFormSection />
 					</section>
 				</div>
 			</main>

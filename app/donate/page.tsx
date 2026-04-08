@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 
+import { ContactFormSection } from "@/components/contact-form-section";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
@@ -242,6 +243,10 @@ export default function DonatePage() {
               </p>
             </CardContent>
           </Card>
+        </section>
+
+        <section className="mt-8">
+          <ContactFormSection />
         </section>
       </main>
     </div>
