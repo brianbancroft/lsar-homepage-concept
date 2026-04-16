@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lsar-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000,
+      "env": {
+        "RESEND_API_KEY": "re_M3p5aAVK_Bvysdk1xAz1NRV3CRwtt1hrj"
+      }
+    }
+  ]
+}

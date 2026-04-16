@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { ChevronDown, Plus } from "lucide-react";
 
+import { submitContactForm, type ContactFormState } from "@/app/actions/contact";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -19,11 +20,20 @@ type ContactInquiryFormProps = {
 const fieldClassName =
 	"h-12 w-full rounded-[var(--radius-button)] border-[1.5px] border-zinc-900/92 bg-white px-4 text-base text-zinc-900 shadow-none outline-none transition placeholder:text-zinc-400 focus:border-[#0f4c9c] focus:ring-4 focus:ring-[#0f4c9c]/15";
 
+const initialState: ContactFormState = { status: "idle" };
+
 export function ContactInquiryForm({ className }: ContactInquiryFormProps) {
-	const [selectedInquirySubject, setSelectedInquirySubject] = useState<
-		(typeof inquirySubjects)[number]
-	>(inquirySubjects[0]);
-	const [replyToEmail, setReplyToEmail] = useState("");
+	const [state, formAction, isPending] = useActionState(
+		submitContactForm,
+		initialState,
+	);
+	const formRef = useRef<HTMLFormElement>(null);
+
+	useEffect(() => {
+		if (state.status === "success") {
+			formRef.current?.reset();
+		}
+	}, [state.status]);
 
 	return (
 		<div className={cn("space-y-6", className)}>
@@ -46,18 +56,19 @@ export function ContactInquiryForm({ className }: ContactInquiryFormProps) {
 				</div>
 			</div>
 
-			<form
-				action="https://submify.vercel.app/info@ladysmithsearchandrescue.com"
-				method="POST"
-				className="grid gap-5"
-			>
-				<input
-					type="hidden"
-					name="_subject"
-					value={`[WEBSITE INQUIRY] ${selectedInquirySubject}`}
-				/>
-				<input type="hidden" name="_replyto" value={replyToEmail} readOnly />
+			{state.status === "success" && (
+				<div className="rounded-[var(--radius-button)] border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800">
+					Your message has been sent. We&apos;ll be in touch soon.
+				</div>
+			)}
 
+			{state.status === "error" && (
+				<div className="rounded-[var(--radius-button)] border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+					{state.message}
+				</div>
+			)}
+
+			<form ref={formRef} action={formAction} className="grid gap-5">
 				<div className="grid gap-5 md:grid-cols-2">
 					<div className="grid gap-2">
 						<label
@@ -70,12 +81,7 @@ export function ContactInquiryForm({ className }: ContactInquiryFormProps) {
 							<select
 								id="contact-subject"
 								name="subject"
-								value={selectedInquirySubject}
-								onChange={(event) => {
-									setSelectedInquirySubject(
-										event.target.value as (typeof inquirySubjects)[number],
-									);
-								}}
+								defaultValue={inquirySubjects[0]}
 								className={cn(
 									fieldClassName,
 									"appearance-none pr-14 leading-none",
@@ -107,10 +113,6 @@ export function ContactInquiryForm({ className }: ContactInquiryFormProps) {
 							type="email"
 							required
 							placeholder="you@example.com"
-							value={replyToEmail}
-							onChange={(event) => {
-								setReplyToEmail(event.target.value);
-							}}
 							className={fieldClassName}
 						/>
 					</div>
@@ -152,12 +154,13 @@ export function ContactInquiryForm({ className }: ContactInquiryFormProps) {
 					<div className="press-button-shell w-full md:w-auto md:justify-self-end">
 						<button
 							type="submit"
+							disabled={isPending}
 							className={cn(
 								buttonVariants({ size: "lg" }),
-								"press-button h-12 w-full rounded-[var(--radius-button)] px-6 !bg-[#0f4c9c] !text-white hover:!bg-[#0f4c9c] hover:!text-white md:w-auto",
+								"press-button h-12 w-full rounded-[var(--radius-button)] px-6 !bg-[#0f4c9c] !text-white hover:!bg-[#0f4c9c] hover:!text-white md:w-auto disabled:opacity-60",
 							)}
 						>
-							Send inquiry
+							{isPending ? "Sending…" : "Send inquiry"}
 						</button>
 					</div>
 				</div>
