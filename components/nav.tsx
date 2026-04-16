@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/about", label: "About" },
+  { href: "/outreach", label: "Outreach" },
   { href: "/join", label: "Join" },
   { href: "/donate", label: "Donate" },
 ] as const;
@@ -116,6 +117,13 @@ export function Nav() {
               className="text-2xl text-zinc-700 transition-colors hover:text-zinc-900"
             >
               About
+            </Link>
+            <Link
+              href="/outreach"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-2xl text-zinc-700 transition-colors hover:text-zinc-900"
+            >
+              Outreach
             </Link>
             <Link
               href="/join"

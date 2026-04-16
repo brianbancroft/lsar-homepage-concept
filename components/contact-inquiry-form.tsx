@@ -19,9 +19,7 @@ type ContactInquiryFormProps = {
 const fieldClassName =
 	"h-12 w-full rounded-[var(--radius-button)] border-[1.5px] border-zinc-900/92 bg-white px-4 text-base text-zinc-900 shadow-none outline-none transition placeholder:text-zinc-400 focus:border-[#0f4c9c] focus:ring-4 focus:ring-[#0f4c9c]/15";
 
-export function ContactInquiryForm({
-	className,
-}: ContactInquiryFormProps) {
+export function ContactInquiryForm({ className }: ContactInquiryFormProps) {
 	const [selectedInquirySubject, setSelectedInquirySubject] = useState<
 		(typeof inquirySubjects)[number]
 	>(inquirySubjects[0]);
@@ -31,7 +29,7 @@ export function ContactInquiryForm({
 		<div className={cn("space-y-6", className)}>
 			<div className="max-w-3xl space-y-2">
 				<p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#0c2a6b]">
-					Contact form
+					Contact Us
 				</p>
 				<div className="press-card-shell inline-block max-w-full">
 					<div className="press-card-face rounded-[var(--radius-surface)] border-red-300/80 bg-[#fff2e8] px-4 py-4 text-red-900 sm:px-5">

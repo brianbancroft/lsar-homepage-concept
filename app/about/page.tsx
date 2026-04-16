@@ -18,6 +18,7 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
+import { ContactFormSection } from "@/components/contact-form-section";
 import { cn } from "@/lib/utils";
 
 const disciplines = [
@@ -284,6 +285,20 @@ export default function AboutPage() {
 							</div>
 						</CardContent>
 					</Card>
+				</section>
+
+				<section className="mt-12">
+					<div className="mb-6">
+						<h2 className="text-3xl font-bold tracking-tight text-zinc-900">
+							Send us a message
+						</h2>
+						<p className="mt-2 text-lg text-zinc-600">
+							Use the form below for non-emergency questions, outreach, or
+							general inquiries.
+						</p>
+					</div>
+
+					<ContactFormSection />
 				</section>
 			</main>
 		</div>

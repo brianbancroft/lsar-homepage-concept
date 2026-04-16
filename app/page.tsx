@@ -48,7 +48,7 @@ const pathways = [
 	{
 		id: "emergency",
 		icon: Plus,
-		title: "Someone is lost or hurt?",
+		title: "Do you need help finding someone?",
 		description:
 			"Call 911. That's it. Don't wait. Don't search alone. Don't feel bad about calling.",
 		action: "Call 911",
