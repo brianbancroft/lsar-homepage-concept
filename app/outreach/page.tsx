@@ -62,7 +62,7 @@ const threeTs = [
 			"Leave a trip plan with someone you trust. Where you're going, when you'll be back, and what to do if you're not. This single habit dramatically speeds up search response when something goes wrong.",
 		tips: [
 			"Tell someone your trailhead, route, and return time",
-			"Give them a clear trigger: \"if I'm not back by 8 PM, call 911\"",
+			'Give them a clear trigger: "if I\'m not back by 8 PM, call 911"',
 			"Use a paper trip plan — don't rely on a text",
 			"Check in when you're out, not just when you're late",
 		],
@@ -115,7 +115,6 @@ export default function OutreachPage() {
 	return (
 		<div className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(167,212,172,0.38),transparent_45%),linear-gradient(180deg,#f7fbf7_0%,#edf4ee_100%)] text-zinc-900">
 			<main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-
 				{/* Hero */}
 				<section className="overflow-hidden rounded-[var(--radius-surface)] border-[1.5px] border-zinc-900/92 bg-white/85 p-7 backdrop-blur-sm sm:p-10">
 					<p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
@@ -132,14 +131,14 @@ export default function OutreachPage() {
 						</p>
 						<p>
 							AdventureSmart is built around three habits that prevent most
-							backcountry emergencies. We teach them, we live them, and we&apos;ll
-							bring them to your group — at no cost.
+							backcountry emergencies. We teach them, we live them, and
+							we&apos;ll bring them to your group — at no cost.
 						</p>
 					</div>
 					<div className="mt-7 flex flex-wrap gap-3">
 						<div className="press-button-shell">
 							<a
-								href="mailto:lsar@ladysmithsearchandrescue.com?subject=Outreach%20Request"
+								href="mailto:info@ladysmithsearchandrescue.com?subject=Outreach%20Request"
 								className={cn(
 									buttonVariants({ size: "lg" }),
 									"bevel-button rounded-[var(--radius-button)] px-7 py-6 text-base font-semibold !text-white hover:!text-white",
@@ -171,7 +170,8 @@ export default function OutreachPage() {
 							The Three T&apos;s
 						</h2>
 						<p className="mt-2 text-lg text-zinc-600">
-							Three habits. Most emergencies trace back to skipping at least one.
+							Three habits. Most emergencies trace back to skipping at least
+							one.
 						</p>
 					</div>
 
@@ -205,8 +205,14 @@ export default function OutreachPage() {
 											</p>
 											<ul className="space-y-1.5">
 												{t.tips.map((tip, j) => (
-													<li key={j} className="flex items-start gap-2 text-sm text-zinc-700">
-														<span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-zinc-400" aria-hidden />
+													<li
+														key={j}
+														className="flex items-start gap-2 text-sm text-zinc-700"
+													>
+														<span
+															className="mt-1.5 size-1.5 shrink-0 rounded-full bg-zinc-400"
+															aria-hidden
+														/>
 														{tip}
 													</li>
 												))}
@@ -264,11 +270,11 @@ export default function OutreachPage() {
 									Leave a trip plan. Every single time.
 								</h2>
 								<p className="mt-2 max-w-2xl text-sm leading-relaxed text-emerald-900">
-									It takes five minutes. Write down where you&apos;re going, what
-									trail, when you&apos;ll be back, and what vehicle you&apos;re in. Leave
-									it with someone who will actually call 911 if you&apos;re overdue.
-									This one habit is the single most useful thing any backcountry
-									user can do.
+									It takes five minutes. Write down where you&apos;re going,
+									what trail, when you&apos;ll be back, and what vehicle
+									you&apos;re in. Leave it with someone who will actually call
+									911 if you&apos;re overdue. This one habit is the single most
+									useful thing any backcountry user can do.
 								</p>
 								<p className="mt-3 text-sm font-semibold text-emerald-900">
 									No app required. A sticky note works.
@@ -294,7 +300,10 @@ export default function OutreachPage() {
 										key={partner}
 										className="flex items-center gap-3 rounded-lg border border-zinc-100 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-800"
 									>
-										<span className="size-2 shrink-0 rounded-full bg-emerald-500" aria-hidden />
+										<span
+											className="size-2 shrink-0 rounded-full bg-emerald-500"
+											aria-hidden
+										/>
 										{partner}
 									</li>
 								))}
@@ -310,8 +319,8 @@ export default function OutreachPage() {
 							Book a presentation or ask a question
 						</h2>
 						<p className="mt-2 text-lg text-zinc-600">
-							Want us at your school, club, or event? Send us a message. We&apos;ll
-							make it happen.
+							Want us at your school, club, or event? Send us a message.
+							We&apos;ll make it happen.
 						</p>
 					</div>
 					<ContactFormSection />

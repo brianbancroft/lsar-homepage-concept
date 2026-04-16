@@ -47,7 +47,7 @@ export function ContactInquiryForm({ className }: ContactInquiryFormProps) {
 			</div>
 
 			<form
-				action="https://submify.vercel.app/lsar@ladysmithsearchandrescue.com"
+				action="https://submify.vercel.app/info@ladysmithsearchandrescue.com"
 				method="POST"
 				className="grid gap-5"
 			>

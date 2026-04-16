@@ -122,9 +122,9 @@ export default function JoinPage() {
 					</h1>
 					<div className="mt-5 max-w-2xl space-y-4 text-pretty leading-relaxed text-zinc-700">
 						<p>
-							We take new members periodically (not year-round). You don&apos;t need
-							to be a wilderness expert. You need to be reliable, fit enough,
-							and willing to learn.
+							We take new members periodically (not year-round). You don&apos;t
+							need to be a wilderness expert. You need to be reliable, fit
+							enough, and willing to learn.
 						</p>
 						<p>
 							Everyone starts with the same 75-hour GSAR course. After that, you
@@ -134,10 +134,10 @@ export default function JoinPage() {
 					<div className="mt-7 flex flex-wrap items-center gap-3">
 						<div className="press-button-shell">
 							<a
-								href="mailto:lsar@ladysmithsearchandrescue.com"
+								href="mailto:info@ladysmithsearchandrescue.com"
 								className={cn(
 									buttonVariants({ size: "lg" }),
-								"bevel-button rounded-[var(--radius-button)] px-7 py-6 text-base font-semibold !text-white hover:!text-white",
+									"bevel-button rounded-[var(--radius-button)] px-7 py-6 text-base font-semibold !text-white hover:!text-white",
 								)}
 								data-bevel="primary"
 							>
@@ -149,7 +149,7 @@ export default function JoinPage() {
 								href="/"
 								className={cn(
 									buttonVariants({ variant: "outline", size: "lg" }),
-								"bevel-button rounded-[var(--radius-button)] border-zinc-900/92 px-7 py-6 text-base font-semibold text-zinc-900 hover:text-zinc-900",
+									"bevel-button rounded-[var(--radius-button)] border-zinc-900/92 px-7 py-6 text-base font-semibold text-zinc-900 hover:text-zinc-900",
 								)}
 								data-bevel="neutral"
 							>
@@ -273,7 +273,8 @@ export default function JoinPage() {
 						<CardHeader>
 							<CardTitle className="text-2xl">The ask</CardTitle>
 							<CardDescription className="text-primary-foreground/80">
-								This is what you&apos;re signing up for. Be honest with yourself.
+								This is what you&apos;re signing up for. Be honest with
+								yourself.
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="space-y-3 text-sm leading-relaxed">
@@ -282,13 +283,13 @@ export default function JoinPage() {
 							</p>
 							<p>You need your own basic outdoor gear to start.</p>
 							<p>
-								This is volunteer. No pay. But you&apos;ll be out with people who are
-								there because they care.
+								This is volunteer. No pay. But you&apos;ll be out with people
+								who are there because they care.
 							</p>
 							<div className="mt-5 flex flex-wrap gap-3">
 								<div className="press-button-shell">
 									<a
-										href="mailto:lsar@ladysmithsearchandrescue.com"
+										href="mailto:info@ladysmithsearchandrescue.com"
 										className={cn(
 											buttonVariants({ variant: "secondary", size: "lg" }),
 											"press-button bevel-button rounded-[var(--radius-button)] border-white/90 bg-white text-primary hover:bg-white hover:text-primary",

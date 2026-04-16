@@ -225,10 +225,10 @@ export default function AboutPage() {
 										<div>
 											<p className="font-semibold text-zinc-900">Email</p>
 											<a
-												href="mailto:lsar@ladysmithsearchandrescue.com"
+												href="mailto:info@ladysmithsearchandrescue.com"
 												className="text-sm text-zinc-700 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-500"
 											>
-												lsar@ladysmithsearchandrescue.com
+												info@ladysmithsearchandrescue.com
 											</a>
 										</div>
 									</div>
